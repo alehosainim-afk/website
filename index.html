@@ -158,25 +158,31 @@ footer{padding:36px 6vw 110px;border-top:1px solid var(--line);font-size:13px;co
 <div id="am" role="dialog" aria-label="Konto"><div class="bx"><button class="x" id="amx" aria-label="Schließen">×</button>
 <div id="av1"><h3>Konto</h3><p>Mit einem Konto kannst du später direkt mit dem Shop chatten und deine Bestellungen sehen.</p>
 <div class="tabs"><button class="btn" id="tl" type="button">Einloggen</button><button class="btn o" id="tr" type="button">Registrieren</button></div>
-<form id="af"><input id="an" placeholder="Name" autocomplete="name" style="display:none"><input id="ae" type="email" placeholder="E-Mail" autocomplete="email" required><input id="ap" type="password" placeholder="Passwort (min. 8 Zeichen)" autocomplete="current-password" required>
+<form id="af"><input id="an" placeholder="Name" autocomplete="name" style="display:none"><input id="ae" type="email" placeholder="E-Mail" autocomplete="email" required><input id="ap" type="password" placeholder="Passwort (min. 8 Zeichen)" autocomplete="current-password" required><input id="ac" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-stelliger Code aus der E-Mail" style="display:none">
 <div class="msg" id="am2"></div><button class="btn" id="asub" style="width:100%">Einloggen</button></form>
-<p style="margin:12px 0 0"><button class="lk" id="ars" type="button">Bestätigungs-E-Mail erneut senden</button></p></div>
+<p style="margin:12px 0 0"><button class="lk" id="apf" type="button">Passwort vergessen?</button> &nbsp;·&nbsp; <button class="lk" id="ars" type="button">Bestätigungs-E-Mail erneut senden</button></p></div>
 <div id="av2" style="display:none"><h3 id="aw"></h3><p id="amail"></p><button class="btn o" id="alo" style="width:100%">Ausloggen</button></div></div></div>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)},mode="login",user=null;
+var $=function(i){return document.getElementById(i)},mode="login",user=null,rtok="",pend="";
 function msg(t,e){$("am2").textContent=t||"";$("am2").className="msg"+(e?" err":"")}
 function post(u,b){return fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(b||{})}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
 function view(){var a=$("av1"),b=$("av2");if(user){a.style.display="none";b.style.display="";$("aw").textContent="Hallo, "+user.name;$("amail").textContent=user.email;$("acc").textContent=user.name.split(" ")[0]}else{a.style.display="";b.style.display="none";$("acc").textContent="Konto"}}
-function setMode(m){mode=m;$("an").style.display=m=="reg"?"":"none";$("asub").textContent=m=="reg"?"Konto erstellen":"Einloggen";$("tl").className="btn"+(m=="reg"?" o":"");$("tr").className="btn"+(m=="reg"?"":" o");$("ap").autocomplete=m=="reg"?"new-password":"current-password";msg("")}
+function setMode(m){mode=m;var L={login:"Einloggen",reg:"Konto erstellen",forgot:"Link senden",reset:"Passwort speichern",code:"Bestätigen"}[m];$("asub").textContent=L;$("an").style.display=m=="reg"?"":"none";$("ae").style.display=(m=="reset"||m=="code")?"none":"";$("ap").style.display=(m=="forgot"||m=="code")?"none":"";$("ac").style.display=m=="code"?"":"none";$("ae").required=!(m=="reset"||m=="code");$("ap").required=!(m=="forgot"||m=="code");$("ap").placeholder=m=="reset"?"Neues Passwort (min. 8 Zeichen)":"Passwort (min. 8 Zeichen)";$("tl").className="btn"+(m=="reg"?" o":"");$("tr").className="btn"+(m=="reg"?"":" o");$("ap").autocomplete=(m=="reg"||m=="reset")?"new-password":"current-password";msg("")}
 function open(){$("am").className="open";view()}
 $("acc").onclick=open;$("amx").onclick=function(){$("am").className=""};$("am").onclick=function(e){if(e.target==$("am"))$("am").className=""};
 $("tl").onclick=function(){setMode("login")};$("tr").onclick=function(){setMode("reg")};
-$("af").onsubmit=function(e){e.preventDefault();msg("Einen Moment...");var d={email:$("ae").value,password:$("ap").value};if(mode=="reg")d.name=$("an").value;
-post(mode=="reg"?"/auth/register":"/auth/login",d).then(function(j){if(j.error)return msg(j.error,1);if(mode=="reg"){msg(j.message);$("af").reset()}else{user=j.user;view();msg("")}}).catch(function(){msg("Keine Verbindung zum Server. Das Konto funktioniert erst auf der echten Seite.",1)})};
+$("af").onsubmit=function(e){e.preventDefault();msg("Einen Moment...");var d,u;
+if(mode=="forgot"){u="/auth/forgot";d={email:$("ae").value}}else if(mode=="reset"){u="/auth/reset";d={token:rtok,password:$("ap").value}}else if(mode=="code"){u="/auth/2fa";d={email:pend,code:$("ac").value}}else{u=mode=="reg"?"/auth/register":"/auth/login";d={email:$("ae").value,password:$("ap").value};if(mode=="reg")d.name=$("an").value}
+post(u,d).then(function(j){if(j.error)return msg(j.error,1);
+if(j.need2fa){pend=$("ae").value;setMode("code");return msg(j.message)}
+if(j.user){user=j.user;$("af").reset();setMode("login");view();return}
+if(mode=="reg"){msg(j.message);$("af").reset()}else if(mode=="forgot"){msg(j.message)}else if(mode=="reset"){setMode("login");msg(j.message)}else msg("")}).catch(function(){msg("Keine Verbindung zum Server. Das Konto funktioniert erst auf der echten Seite.",1)})};
+$("apf").onclick=function(){setMode("forgot")};
 $("ars").onclick=function(){var m=$("ae").value;if(!m)return msg("Trag oben deine E-Mail ein.",1);post("/auth/resend",{email:m}).then(function(j){msg(j.message||j.error,!!j.error)}).catch(function(){msg("Keine Verbindung zum Server.",1)})};
 $("alo").onclick=function(){post("/auth/logout").then(function(){user=null;view()})};
 fetch("/auth/me",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(j){user=j.user;view()}).catch(function(){});
+var rm=location.search.match(/reset=([a-f0-9]{20,})/);if(rm){rtok=rm[1];history.replaceState(null,"","/");open();setMode("reset");msg("Wähle ein neues Passwort.")}
 var q=location.search.match(/auth=(\w+)/);if(q){open();msg(q[1]=="verified"?"E-Mail bestätigt! Du bist eingeloggt.":"Der Link ist ungültig oder abgelaufen. Sende die E-Mail erneut.",q[1]!="verified")}
 window.openAccount=open;
 })();
@@ -337,7 +343,7 @@ return R(`Aktuell gibt es ${SIZES.filter(x=>AVAIL[x]).join(" / ")} ml. Preise:\n
 [/rabatt|gutschein|\bcode\b|aktion|\bsale\b|sparen|angebot/,()=>R(`Aktuell gibt es keinen Rabattcode. Am meisten sparst du ab ${eur(FREE_FROM)} Bestellwert, denn dann ist der Versand kostenlos.`)],
 [/geschenk|schenken|geburtstag|weihnacht|mama|papa|bruder|schwester|freund/,(t)=>R("Als Geschenk eignen sich 2–3 Düfte in 3 ml, so kann die Person selbst entscheiden. Welche Richtung mag sie: frisch, süß oder würzig?",[["Frisch","geschenk frisch"],["Süß","geschenk süß"],["Würzig","geschenk würzig"]])],
 [/anfanger|kenne mich nicht aus|keine ahnung|weiss nicht|unsicher|erstes mal|noch nie|wo anfangen|womit anfangen|uberfordert/,()=>R("Kein Problem. Fang mit zwei Düften in 3 ml aus verschiedenen Richtungen an, zum Beispiel einer frischen und einer süßen. So merkst du schnell, was dir liegt. Was gefällt dir eher?",[["Frisch","frisch"],["Süß","süß"],["Würzig","würzig"],["Duft-Finder","finder"]])],
-[/kontakt|mail|e-mail|support|ansprech|owner|inhaber|besitzer|echte person|telefon|nummer|whatsapp|discord|hilfe von/,()=>R("Schreib an "+SHOP.email+". Auf der Seite kommt bald ein Chat direkt mit dem Besitzer dazu.")],
+[/kontakt|mail|e-mail|support|ansprech|owner|besitzer|inhaber|echte person|telefon|nummer|whatsapp|discord|hilfe von/,()=>R("Schreib an "+SHOP.email+". Auf der Seite kommt bald ein Chat direkt mit dem Besitzer dazu.")],
 [/konto|account|anmeld|registr|login|passwort/,()=>{setTimeout(function(){if(window.openAccount)openAccount()},300);return R("Ich öffne dir das Konto-Fenster. Dort kannst du dich registrieren oder einloggen. Du bekommst eine Bestätigungs-E-Mail.",START,1)}]
 ];
 const NOTE_RE=/note|inhalt|bestandteil|zutat|riech|beschreib|pyramid|kopf|herz|basis|wie ist|wie schmeckt|was ist drin|duftet/;
