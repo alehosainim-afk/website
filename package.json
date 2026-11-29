@@ -1,17 +1,13 @@
 {
-  "name": "chroto-website",
+  "name": "chroto-frags",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {
-    "start": "node index.js"
-  },
+  "scripts": { "start": "node index.js" },
   "dependencies": {
+    "axios": "^1.6.0",
+    "bcryptjs": "^2.4.3",
     "express": "^4.18.0",
     "express-session": "^1.17.3",
-    "axios": "^1.6.0",
-    "mongodb": "^6.0.0",
-    "discord.js": "^14.0.0",
-    "multer": "^1.4.4",
-    "bcryptjs": "^2.4.3"
+    "mongodb": "^6.0.0"
   }
 }
