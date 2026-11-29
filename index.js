@@ -37,6 +37,9 @@ require('./auth')(app, () => db);
 // Chat zwischen Käufern und Besitzer
 require('./chat')(app, () => db);
 
+// Bestellungen (erst offen, wenn ORDERS_OPEN=true in Railway gesetzt ist)
+require('./orders')(app, () => db);
+
 // Nur die Startseite wird ausgeliefert, NICHT der ganze Ordner
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
