@@ -172,6 +172,7 @@ module.exports = function (app, getDb) {
     } catch (e) { console.error(e); res.status(500).json({ error: 'Serverfehler.' }); }
   });
 
+  app.locals.sendMail = sendMail; app.locals.esc = esc; app.locals.isOwnerMail = isOwnerMail;
   const { ObjectId } = require('mongodb');
   app.locals.currentUser = async req => {
     try { return req.session.shopUser ? await users().findOne({ _id: new ObjectId(req.session.shopUser) }) : null; } catch (e) { return null; }
