@@ -34,6 +34,9 @@ app.use(session({
 // Anmeldung (Registrieren, E-Mail bestätigen, Login, Logout)
 require('./auth')(app, () => db);
 
+// Chat zwischen Käufern und Besitzer
+require('./chat')(app, () => db);
+
 // Nur die Startseite wird ausgeliefert, NICHT der ganze Ordner
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
