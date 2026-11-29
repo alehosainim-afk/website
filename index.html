@@ -1,5 +1,4 @@
 <!doctype html>
-<html lang="de"><head><meta c<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chroto Frags – Parfum-Abfüllungen</title>
 <meta name="description" content="Parfum-Abfüllungen in 2, 5 und 10 ml. Middle Eastern, Designer und Niche. Erst testen, dann das ganze Flakon kaufen.">
@@ -93,10 +92,17 @@ footer{padding:36px 6vw 110px;border-top:1px solid var(--line);font-size:13px;co
 #chat input{flex:1;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--cream);padding:0 16px;font:inherit}
 .qc{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}.qc button{font:13px inherit;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer}.qc button:hover{border-color:var(--gold)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}h1 span b{transform:none}.fade{opacity:1}}
+#am{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--ink) 80%,transparent);display:none;align-items:center;justify-content:center;padding:18px}#am.open{display:flex}
+#am .bx{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;position:relative}
+#am h3{margin:0 0 4px;font-size:24px}#am p{margin:0 0 14px;opacity:.75;font-size:14px}
+#am input{width:100%;min-height:46px;margin:0 0 10px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--ink);color:var(--cream);font:inherit;font-size:16px}
+#am .tabs{display:flex;gap:8px;margin:0 0 14px}#am .tabs button{flex:1}#am .msg{min-height:20px;font-size:14px;margin:6px 0 10px}#am .msg.err{color:var(--gold)}
+#am .x{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--cream);font-size:26px;cursor:pointer}#am .lk{background:none;border:0;color:var(--gold);cursor:pointer;font:inherit;font-size:13px;padding:0;text-decoration:underline}
+@media(max-width:560px){header nav .btn{padding:0 12px;font-size:13px;white-space:nowrap;min-height:40px}}
 </style></head><body>
 <div id="bar"></div>
 <header id="hd"><a class="logo" href="#top">Chroto <i>Frags</i></a>
-<nav><a class="l" href="#duefte">Düfte</a><a class="l" href="#finder">Duft-Finder</a><a class="l" href="#versand">Versand</a><a class="l" href="#faq">FAQ</a><button class="btn o" id="cartbtn">Warenkorb (<span id="cc">0</span>)</button></nav></header>
+<nav><a class="l" href="#duefte">Düfte</a><a class="l" href="#finder">Duft-Finder</a><a class="l" href="#versand">Versand</a><a class="l" href="#faq">FAQ</a><button class="btn o" id="acc">Konto</button><button class="btn o" id="cartbtn">Warenkorb (<span id="cc">0</span>)</button></nav></header>
 
 <section class="hero" id="top"><canvas id="dust"></canvas><div class="orb o1"></div><div class="orb o2"></div>
 <div><div class="eyebrow fade">Parfum-Abfüllungen · 2, 5 &amp; 10 ml</div>
@@ -145,6 +151,32 @@ footer{padding:36px 6vw 110px;border-top:1px solid var(--line);font-size:13px;co
 <button class="btn" id="co">Bestellübersicht kopieren</button><p id="conote" style="font-size:13px"></p></aside>
 <div id="toast" role="status"></div>
 
+<div id="am" role="dialog" aria-label="Konto"><div class="bx"><button class="x" id="amx" aria-label="Schließen">×</button>
+<div id="av1"><h3>Konto</h3><p>Mit einem Konto kannst du später direkt mit dem Shop chatten und deine Bestellungen sehen.</p>
+<div class="tabs"><button class="btn" id="tl" type="button">Einloggen</button><button class="btn o" id="tr" type="button">Registrieren</button></div>
+<form id="af"><input id="an" placeholder="Name" autocomplete="name" style="display:none"><input id="ae" type="email" placeholder="E-Mail" autocomplete="email" required><input id="ap" type="password" placeholder="Passwort (min. 8 Zeichen)" autocomplete="current-password" required>
+<div class="msg" id="am2"></div><button class="btn" id="asub" style="width:100%">Einloggen</button></form>
+<p style="margin:12px 0 0"><button class="lk" id="ars" type="button">Bestätigungs-E-Mail erneut senden</button></p></div>
+<div id="av2" style="display:none"><h3 id="aw"></h3><p id="amail"></p><button class="btn o" id="alo" style="width:100%">Ausloggen</button></div></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},mode="login",user=null;
+function msg(t,e){$("am2").textContent=t||"";$("am2").className="msg"+(e?" err":"")}
+function post(u,b){return fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(b||{})}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
+function view(){var a=$("av1"),b=$("av2");if(user){a.style.display="none";b.style.display="";$("aw").textContent="Hallo, "+user.name;$("amail").textContent=user.email;$("acc").textContent=user.name.split(" ")[0]}else{a.style.display="";b.style.display="none";$("acc").textContent="Konto"}}
+function setMode(m){mode=m;$("an").style.display=m=="reg"?"":"none";$("asub").textContent=m=="reg"?"Konto erstellen":"Einloggen";$("tl").className="btn"+(m=="reg"?" o":"");$("tr").className="btn"+(m=="reg"?"":" o");$("ap").autocomplete=m=="reg"?"new-password":"current-password";msg("")}
+function open(){$("am").className="open";view()}
+$("acc").onclick=open;$("amx").onclick=function(){$("am").className=""};$("am").onclick=function(e){if(e.target==$("am"))$("am").className=""};
+$("tl").onclick=function(){setMode("login")};$("tr").onclick=function(){setMode("reg")};
+$("af").onsubmit=function(e){e.preventDefault();msg("Einen Moment...");var d={email:$("ae").value,password:$("ap").value};if(mode=="reg")d.name=$("an").value;
+post(mode=="reg"?"/auth/register":"/auth/login",d).then(function(j){if(j.error)return msg(j.error,1);if(mode=="reg"){msg(j.message);$("af").reset()}else{user=j.user;view();msg("")}}).catch(function(){msg("Keine Verbindung zum Server. Das Konto funktioniert erst auf der echten Seite.",1)})};
+$("ars").onclick=function(){var m=$("ae").value;if(!m)return msg("Trag oben deine E-Mail ein.",1);post("/auth/resend",{email:m}).then(function(j){msg(j.message||j.error,!!j.error)}).catch(function(){msg("Keine Verbindung zum Server.",1)})};
+$("alo").onclick=function(){post("/auth/logout").then(function(){user=null;view()})};
+fetch("/auth/me",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(j){user=j.user;view()}).catch(function(){});
+var q=location.search.match(/auth=(\w+)/);if(q){open();msg(q[1]=="verified"?"E-Mail bestätigt! Du bist eingeloggt.":"Der Link ist ungültig oder abgelaufen. Sende die E-Mail erneut.",q[1]!="verified")}
+window.openAccount=open;
+})();
+</script>
 <button class="btn" id="cbtn" data-mag>Chat</button>
 <div id="chat" role="dialog" aria-label="Chat"><div id="log" aria-live="polite"></div><div class="qc" id="qc"></div>
 <form id="cf"><input id="ci" placeholder="Frag mich etwas…" autocomplete="off" aria-label="Nachricht"><button class="btn" style="min-height:42px">Senden</button></form></div>
@@ -204,7 +236,7 @@ let qa={moods:[]},qi=0;
 function drawQ(){if(qi>=QZ.length){const r=pick(qa,3);$("quiz").innerHTML=`<div class="res"><h3 style="font-size:28px">Deine Treffer</h3>${r.length?r.map((p,i)=>`<div class="rc" style="animation-delay:${i*120}ms"><div><div class="brand">${p.brand}</div><b style="font-size:19px">${p.name}</b><br><span style="color:var(--soft);font-size:14px">${p.use}</span></div><button class="btn" style="min-height:40px" data-go="${p.id}">Ansehen</button></div>`).join(""):"<p>Dazu habe ich nichts gefunden.</p>"}<button class="btn o" id="rs" style="align-self:flex-start">Nochmal</button></div>`;return}
 const [q,o]=QZ[qi];$("quiz").innerHTML=`<div class="eyebrow">Frage ${qi+1} von ${QZ.length}</div><div class="q on"><h3 style="font-size:28px">${q}</h3><div class="qr">${o.map((x,i)=>`<button class="btn o" data-o="${i}">${x[0]}</button>`).join("")}</div></div>`}
 $("quiz").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id=="rs"){qa={moods:[]};qi=0;drawQ()}else if(b.dataset.go)goTo(+b.dataset.go);else if(b.dataset.o!=null){const v=QZ[qi][1][+b.dataset.o][1];if(v.m)qa.moods.push(v.m);if(v.time)qa.time=v.time;if(v.cat)qa.cat=v.cat;qi++;drawQ()}};
-/* Chat (regelbasiert, kein echtes KI-Modell) */
+try{/* Chat (regelbasiert, kein echtes KI-Modell) */
 const chat=$("chat"),log=$("log");
 const N=s=>s.toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9€\s]/g," ").replace(/\s+/g," ").trim();
 const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return m[b.length]};
@@ -282,7 +314,7 @@ return R(`Preise für 2 / 5 / 10 ml:\nMiddle Eastern: ${PRICES.me[2]} / ${PRICES
 [/geschenk|schenken|geburtstag|weihnacht|mama|papa|bruder|schwester|freund/,(t)=>R("Als Geschenk eignen sich 2–3 Düfte in 2 ml, so kann die Person selbst entscheiden. Welche Richtung mag sie: frisch, süß oder würzig?",[["Frisch","geschenk frisch"],["Süß","geschenk süß"],["Würzig","geschenk würzig"]])],
 [/anfanger|kenne mich nicht aus|keine ahnung|weiss nicht|unsicher|erstes mal|noch nie|wo anfangen|womit anfangen|uberfordert/,()=>R("Kein Problem. Fang mit zwei Düften in 2 ml aus verschiedenen Richtungen an, zum Beispiel einer frischen und einer süßen. So merkst du schnell, was dir liegt. Was gefällt dir eher?",[["Frisch","frisch"],["Süß","süß"],["Würzig","würzig"],["Duft-Finder","finder"]])],
 [/kontakt|mail|e-mail|support|ansprech|owner|inhaber|echte person|telefon|nummer|whatsapp|discord|hilfe von/,()=>R("Schreib an "+SHOP.email+". Auf der Seite kommt bald ein Chat direkt mit dem Owner dazu.")],
-[/konto|account|anmeld|registr|login|passwort/,()=>R("Konten und der Bestell-Chat mit dem Owner folgen bald.")]
+[/konto|account|anmeld|registr|login|passwort/,()=>{setTimeout(function(){if(window.openAccount)openAccount()},300);return R("Ich öffne dir das Konto-Fenster. Dort kannst du dich registrieren oder einloggen. Du bekommst eine Bestätigungs-E-Mail.",START,1)}]
 ];
 const NOTE_RE=/note|inhalt|bestandteil|zutat|riech|beschreib|pyramid|kopf|herz|basis|wie ist|wie schmeckt|was ist drin|duftet/;
 const USE_RE=/passt|wann|wofur|anlass|saison|tragen|jahreszeit|tag oder abend|wo trag|geeignet/;
@@ -307,6 +339,7 @@ function openChat(q){chat.classList.add("open");if(!log.children.length)say("Hal
 $("qc").onclick=e=>{const b=e.target.closest("button");if(!b)return;const x=lastChips[+b.dataset.i];if(!x)return;const k=x[1];if(k=="cart"){openD(true)}else if(k=="finder"){chat.classList.remove("open");location.hash="finder"}else if(/^go\d+$/.test(k)){goTo(+k.slice(2));chat.classList.remove("open")}else ask(k)};
 $("cf").onsubmit=e=>{e.preventDefault();const v=$("ci").value.trim();if(v){ask(v);$("ci").value=""}};
 $("cbtn").onclick=()=>chat.classList.contains("open")?chat.classList.remove("open"):openChat();$("hq").onclick=()=>openChat("Duft empfehlen");
+}catch(err){console.error(err)}
 /* Effekte */
 const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 addEventListener("scroll",()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$("bar").style.width=(y/h*100)+"%";$("hd").classList.toggle("s",y>30);if(!rm&&y<900){$("back").style.translate="0 "+y*.06+"px";$("front").style.transform=`translate(${-Math.min(y*.22,70)}px,${y*.2}px) rotate(${-y*.015}deg)`}},{passive:true});
@@ -319,4 +352,4 @@ document.querySelectorAll("[data-n]").forEach(e=>{const n=+e.dataset.n,pre=e.dat
 const gold=getComputedStyle(document.documentElement).getPropertyValue("--gold").trim();
 (function f(){x.clearRect(0,0,W,H);x.fillStyle=gold;D.forEach(d=>{d.y-=d.v;d.x+=Math.sin(d.y/40)*.2;if(d.y<-5){d.y=H+5;d.x=Math.random()*W}x.globalAlpha=d.a;x.beginPath();x.arc(d.x,d.y,d.r,0,6.3);x.fill()});if(!document.hidden)requestAnimationFrame(f);else setTimeout(()=>requestAnimationFrame(f),500)})()})();
 drawF();drawG();drawQ();drawC();
-</script></body></html>
+</script><script>setTimeout(function(){var e=document.querySelectorAll(".rv");for(var i=0;i<e.length;i++)e[i].className+=" in"},1800)</script></body></html>
