@@ -151,9 +151,162 @@ footer{padding:36px 6vw 110px;border-top:1px solid var(--line);font-size:13px;co
 <script>
 /* ============ KONFIGURATION ============ */
 const PRICES={me:{2:2,5:4,10:8},de:{2:4,5:8,10:14},ni:{2:6,5:12,10:20}};
+const CATS={me:"Middle Eastern",de:"Designer",ni:"Niche"};<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroto Frags – Parfum-Abfüllungen</title>
+<meta name="description" content="Parfum-Abfüllungen in 2, 5 und 10 ml. Middle Eastern, Designer und Niche. Erst testen, dann das ganze Flakon kaufen.">
+<style>
+/* ===== NUR 3 FARBEN ===== */
+:root{--ink:#14110e;--cream:#f1e9da;--gold:#c9a24d;
+--line:color-mix(in srgb,var(--cream) 15%,transparent);--soft:color-mix(in srgb,var(--cream) 66%,var(--ink));--card:color-mix(in srgb,var(--cream) 5%,var(--ink));--glow:color-mix(in srgb,var(--gold) 35%,transparent)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.6 system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;margin:0;line-height:1.06}
+a{color:inherit}p{margin:0;color:var(--soft)}button{font-family:inherit}
+section{padding:84px 6vw;border-top:1px solid var(--line);position:relative}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h2{font-size:clamp(32px,6vw,54px);margin:10px 0 14px}
+.btn{position:relative;overflow:hidden;min-height:46px;padding:0 26px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:var(--ink);font:700 15px inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .2s,box-shadow .3s}
+.btn:hover{box-shadow:0 0 28px var(--glow)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,color-mix(in srgb,var(--cream) 55%,transparent) 50%,transparent 70%);transform:translateX(-120%)}
+.btn:hover::after{transform:translateX(120%);transition:transform .7s}
+.btn.o{background:none;color:var(--cream);border-color:var(--line)}.btn.o:hover{border-color:var(--gold)}.btn.o.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:60}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--ink) 80%,transparent);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 6vw;border-bottom:1px solid transparent;transition:padding .3s,border-color .3s}
+header.s{padding:10px 6vw;border-color:var(--line)}
+.logo{font:600 24px Georgia,serif;text-decoration:none}.logo i{color:var(--gold)}
+nav{display:flex;gap:6px 22px;align-items:center;font-size:14px}nav a{text-decoration:none;color:var(--soft);transition:color .2s}nav a:hover{color:var(--gold)}
+@media(max-width:760px){nav .l{display:none}}
+#cartbtn{min-height:42px}#cc{display:inline-block}#cc.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.6);color:var(--gold)}}
+/* Hero */
+.hero{display:flex;flex-wrap:wrap;gap:32px;align-items:center;border:0;min-height:86vh;overflow:hidden}.hero>div:not(.orb){flex:1 1 320px;min-width:0;position:relative;z-index:1}
+.hero>.orb{position:absolute;flex:none;border-radius:50%;filter:blur(70px);background:var(--gold);opacity:.16;animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+.o1{width:380px;height:380px;right:-60px;top:-40px}.o2{width:260px;height:260px;left:-80px;bottom:-60px;animation-delay:-6s;opacity:.1}
+@keyframes drift{to{transform:translate(-40px,50px) scale(1.2)}}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+h1{font-size:clamp(42px,8.5vw,84px)}h1 span{display:block;overflow:hidden}h1 span b{display:block;font-weight:500;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+h1 span:nth-child(2) b{animation-delay:.15s;color:var(--gold);font-style:italic}
+@keyframes up{to{transform:none}}
+.fade{opacity:0;animation:fi .8s .5s forwards}@keyframes fi{to{opacity:1}}
+.stage{position:relative;height:min(460px,95vw);max-width:440px;margin:auto;perspective:900px}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;will-change:transform;transition:transform .15s linear}
+.float{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{translate:0 -14px}}
+.stats{display:flex;gap:32px;flex-wrap:wrap;margin-top:34px}.stats b{display:block;font:500 34px Georgia,serif;color:var(--gold)}.stats span{font-size:13px;color:var(--soft)}
+/* Marquee */
+.mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 34s linear infinite;font:italic 26px Georgia,serif;color:var(--soft)}.mq:hover div{animation-play-state:paused}.mq em{color:var(--gold);font-style:normal;margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* Filter */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}.chips .btn{min-height:40px;padding:0 18px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:22px;margin-top:28px}
+.card{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .2s,border-color .3s,box-shadow .3s;animation:pop .5s both}
+.card:hover{border-color:var(--gold);box-shadow:0 18px 50px -20px var(--glow)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx) var(--my),color-mix(in srgb,var(--gold) 16%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}.card:hover::before{opacity:1}
+.card.hit{border-color:var(--gold);box-shadow:0 0 0 3px var(--glow)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.ph{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--gold) 20%,var(--ink)),var(--ink));position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.ph svg{height:74%;transition:transform .5s}.card:hover .ph svg{transform:translateY(-8px) rotate(-4deg) scale(1.06)}
+.cat{position:absolute;top:12px;left:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);background:color-mix(in srgb,var(--ink) 70%,transparent);z-index:1}
+.body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.tag{display:inline-block;padding:3px 11px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;margin:0 6px 6px 0}
+.use{font-size:14px}.use b{color:var(--cream);font-weight:600}
+details.pyr{border-top:1px solid var(--line);padding-top:10px}details.pyr summary{cursor:pointer;color:var(--gold);font-size:14px;font-weight:600;list-style:none}details.pyr summary::after{content:" +"}details[open].pyr summary::after{content:" −"}
+.pyr div{margin-top:8px;font-size:13.5px;color:var(--soft)}.pyr b{color:var(--cream);display:inline-block;width:62px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sz{display:flex;gap:6px}.sz button{min-height:38px;min-width:54px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer;font:600 14px inherit;transition:.2s}
+.sz button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.pr{font:500 26px Georgia,serif}.pr.k{animation:bump .35s}
+/* Quiz */
+.quiz{max-width:760px;display:flex;flex-direction:column;gap:22px;margin-top:18px}.q{display:none;flex-direction:column;gap:14px}.q.on{display:flex;animation:pop .4s both}
+.qr{display:flex;gap:10px;flex-wrap:wrap}.res{display:flex;flex-direction:column;gap:12px}
+.rc{border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);animation:pop .5s both}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px;margin-top:30px}.steps b{font:500 48px Georgia,serif;color:var(--gold)}
+.ship{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;border:1px solid var(--gold);border-radius:20px;padding:clamp(24px,5vw,44px);background:var(--card)}
+details.f{border-bottom:1px solid var(--line);padding:16px 0}details.f summary{cursor:pointer;font-weight:600}details.f p{margin-top:8px}
+footer{padding:36px 6vw 110px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}footer p{font-size:13px;margin-top:8px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+/* Cart */
+#shade{position:fixed;inset:0;background:color-mix(in srgb,var(--ink) 70%,transparent);z-index:70;opacity:0;pointer-events:none;transition:.3s}#shade.on{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--ink);border-left:1px solid var(--line);z-index:80;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:24px;display:flex;flex-direction:column;gap:14px;overflow:auto}#drawer.open{transform:none}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+.it{display:flex;justify-content:space-between;gap:10px;align-items:center;animation:pop .3s both}.qb{display:inline-flex;gap:6px;align-items:center}.qb button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer}
+#toast{position:fixed;left:50%;bottom:90px;translate:-50% 30px;background:var(--gold);color:var(--ink);font-weight:700;padding:10px 20px;border-radius:999px;z-index:90;opacity:0;transition:.35s;pointer-events:none}#toast.on{opacity:1;translate:-50% 0}
+/* Chat */
+#cbtn{position:fixed;right:18px;bottom:18px;z-index:60;box-shadow:0 0 30px var(--glow)}
+#chat{position:fixed;right:18px;bottom:78px;width:min(390px,calc(100% - 36px));height:min(540px,72vh);background:var(--ink);border:1px solid var(--gold);border-radius:18px;z-index:60;display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(20px) scale(.96);pointer-events:none;transition:.3s}
+#chat.open{opacity:1;transform:none;pointer-events:auto}
+#log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 14px;border-radius:14px;font-size:14.5px;line-height:1.5;animation:pop .3s both;white-space:pre-line}.m.b{background:var(--card);border:1px solid var(--line);align-self:flex-start}.m.u{background:var(--gold);color:var(--ink);align-self:flex-end}
+.m.t{display:flex;gap:4px;padding:14px}.m.t i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:bump .9s infinite}.m.t i:nth-child(2){animation-delay:.15s}.m.t i:nth-child(3){animation-delay:.3s}
+#chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#chat input{flex:1;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--cream);padding:0 16px;font:inherit}
+.qc{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}.qc button{font:13px inherit;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--cream);cursor:pointer}.qc button:hover{border-color:var(--gold)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}h1 span b{transform:none}.fade{opacity:1}}
+</style></head><body>
+<div id="bar"></div>
+<header id="hd"><a class="logo" href="#top">Chroto <i>Frags</i></a>
+<nav><a class="l" href="#duefte">Düfte</a><a class="l" href="#finder">Duft-Finder</a><a class="l" href="#versand">Versand</a><a class="l" href="#faq">FAQ</a><button class="btn o" id="cartbtn">Warenkorb (<span id="cc">0</span>)</button></nav></header>
+
+<section class="hero" id="top"><canvas id="dust"></canvas><div class="orb o1"></div><div class="orb o2"></div>
+<div><div class="eyebrow fade">Parfum-Abfüllungen · 2, 5 &amp; 10 ml</div>
+<h1 style="margin:14px 0 20px"><span><b>Erst riechen,</b></span><span><b>dann entscheiden.</b></span></h1>
+<p class="fade" style="margin-bottom:28px;font-size:18px;max-width:480px">Teste Düfte eine Woche lang auf der Haut, bevor du ein ganzes Flakon kaufst. Middle Eastern, Designer und Niche, ab 2 €.</p>
+<div class="fade"><a class="btn" href="#duefte" data-mag>Düfte ansehen</a> <button class="btn o" data-mag id="hq">Hilf mir wählen</button></div>
+<div class="stats fade"><div><b data-n="8">0</b><span>Düfte</span></div><div><b data-n="3">0</b><span>Größen</span></div><div><b data-n="2" data-pre="ab " data-suf=" €">0</b><span>pro Probe</span></div></div></div>
+<div><div class="stage" id="stage" aria-hidden="true">
+<svg id="back" viewBox="0 0 400 440" class="float"><circle cx="200" cy="230" r="180" fill="var(--card)"/><rect x="150" y="36" width="100" height="52" rx="6" fill="var(--soft)" opacity=".5"/><rect x="176" y="88" width="48" height="26" fill="var(--soft)" opacity=".4"/><rect x="80" y="114" width="220" height="296" rx="22" fill="var(--ink)" stroke="var(--soft)" stroke-width="2"/><rect x="92" y="230" width="196" height="168" rx="14" fill="var(--gold)" opacity=".28"/><rect x="100" y="130" width="14" height="250" rx="7" fill="var(--cream)" opacity=".08"/></svg>
+<svg id="front" viewBox="0 0 400 440"><g transform="translate(222 218)"><rect x="18" width="54" height="30" rx="5" fill="var(--gold)"/><rect x="30" y="30" width="30" height="16" fill="var(--gold)" opacity=".6"/><rect y="46" width="90" height="170" rx="16" fill="var(--gold)" opacity=".85" stroke="var(--gold)" stroke-width="2"/><rect x="14" y="96" width="62" height="70" rx="3" fill="var(--ink)" opacity=".55"/><rect x="22" y="58" width="12" height="130" rx="6" fill="var(--cream)" opacity=".22"/></g></svg>
+</div></div></section>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="duefte"><div class="rv"><div class="eyebrow">Sortiment</div><h2>Unsere Abfüllungen</h2>
+<p>Wähle Kategorie, Richtung und Größe. Alle Düfte sind unabhängige Abfüllungen aus Originalflakons.</p>
+<div class="chips" id="fc" role="group" aria-label="Kategorie"></div><div class="chips" id="fm" role="group" aria-label="Richtung"></div></div>
+<div class="grid" id="grid"></div></section>
+
+<section id="finder"><div class="rv"><div class="eyebrow">Duft-Finder</div><h2>Finde deinen Duft in 3 Fragen</h2>
+<div class="quiz" id="quiz"></div></div></section>
+
+<section id="ablauf"><div class="rv"><div class="eyebrow">So funktioniert's</div><h2>Drei Schritte</h2>
+<div class="steps"><div><b>1</b><h3 style="font-size:22px">Duft wählen</h3><p>Such dir Größe und Duft aus oder lass dich im Chat beraten.</p></div>
+<div><b>2</b><h3 style="font-size:22px">Wir füllen ab</h3><p>Dein Parfum wird frisch aus dem Originalflakon in ein beschriftetes Fläschchen gefüllt.</p></div>
+<div><b>3</b><h3 style="font-size:22px">Testen &amp; entscheiden</h3><p>Trag den Duft ein paar Tage und kauf nur, was dir wirklich gefällt.</p></div></div></div></section>
+
+<section id="versand"><div class="ship rv"><div style="max-width:520px"><div class="eyebrow">Versand</div><h2 style="margin-bottom:8px">Kostenlos ab <span id="fv"></span></h2><p>Darunter kostet der Versand innerhalb Deutschlands <b id="sv" style="color:var(--cream)"></b>. Mehrere Düfte in einer Bestellung zu kombinieren lohnt sich also.</p></div>
+<a class="btn" href="#duefte" data-mag>Weiter stöbern</a></div></section>
+
+<section id="faq"><div class="rv"><div class="eyebrow">Fragen</div><h2>FAQ</h2>
+<details class="f"><summary>Sind das Originalparfums?</summary><p>Ja, wir füllen aus Originalflakons ab. Die Abfüllung selbst ist nicht vom Hersteller. [Herkunft der Flakons hier ehrlich ergänzen.]</p></details>
+<details class="f"><summary>Wie lange hält eine Abfüllung?</summary><p>Kühl, dunkel und verschlossen gelagert mehrere Monate bis Jahre. Auf jedem Fläschchen stehen Duftname und Charge.</p></details>
+<details class="f"><summary>Wie schnell ist der Versand?</summary><p>[Versandzeit eintragen.] Parfum gilt als brennbar, deshalb nutzen wir einen passenden Versandweg.</p></details>
+<details class="f"><summary>Kann ich zurückgeben?</summary><p>[Widerrufsregeln eintragen, rechtlich prüfen lassen.] Geöffnete Kosmetikartikel sind oft vom Widerruf ausgenommen.</p></details></div></section>
+
+<footer><b style="color:var(--cream)">Chroto Frags</b>
+<p>Alle genannten Marken gehören ihren jeweiligen Inhabern. Wir sind nicht mit den Herstellern verbunden. Es handelt sich um unabhängige Abfüllungen, keine Originalverpackung.</p>
+<p>Impressum · Datenschutz · Widerruf · AGB [Pflichtseiten vor dem Start ergänzen]</p></footer>
+
+<div id="shade"></div>
+<aside id="drawer" aria-label="Warenkorb"><div class="row"><h3 style="font-size:28px">Warenkorb</h3><button class="btn o" style="min-height:38px" id="cx">Schließen</button></div>
+<div><p id="fm2" style="font-size:14px;margin-bottom:8px"></p><div class="meter"><i id="mt"></i></div></div>
+<div id="items" style="display:flex;flex-direction:column;gap:14px"></div>
+<div style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px"><div class="row"><span>Zwischensumme</span><b id="sub">–</b></div><div class="row"><span>Versand</span><b id="shp">–</b></div><div class="row" style="font-size:20px"><b>Gesamt</b><b id="tot">–</b></div></div>
+<button class="btn" id="co">Bestellübersicht kopieren</button><p id="conote" style="font-size:13px"></p></aside>
+<div id="toast" role="status"></div>
+
+<button class="btn" id="cbtn" data-mag>Chat</button>
+<div id="chat" role="dialog" aria-label="Chat"><div id="log" aria-live="polite"></div><div class="qc" id="qc"></div>
+<form id="cf"><input id="ci" placeholder="Frag mich etwas…" autocomplete="off" aria-label="Nachricht"><button class="btn" style="min-height:42px">Senden</button></form></div>
+
+<script>
+/* ============ KONFIGURATION ============ */
+const PRICES={me:{2:2,5:4,10:8},de:{2:4,5:8,10:14},ni:{2:6,5:12,10:20}};
 const CATS={me:"Middle Eastern",de:"Designer",ni:"Niche"};
 const SHIP=3.99, FREE_FROM=20;            // Versand pauschal / kostenlos ab
-const SHOP={email:"[deine@mail.de]"};
+const SHOP={name:"Chroto Frags",email:"[deine@mail.de]",region:"Deutschland",delivery:"[Lieferzeit eintragen]"};
 /* img: Pfad zu DEINEM Foto, z.B. "fotos/hawas-ice.jpg". Noten laut Parfumo und Händlerangaben, bitte mit deiner Nase abgleichen. */
 const P=[
 {id:1,cat:"me",brand:"Rasasi",name:"Hawas Ice",top:"Apfel, Zitrone, Bergamotte, Sternanis",heart:"Pflaume, Orangenblüte, Kardamom",base:"Amber, Moos, Moschus, Treibholz",mood:["frisch","fruchtig"],time:"Tag",season:"Frühling · Sommer",use:"Büro, Sport, warme Tage",img:""},
@@ -194,8 +347,8 @@ const openD=v=>{$("drawer").classList.toggle("open",v);$("shade").classList.togg
 $("cartbtn").onclick=()=>openD(true);$("cx").onclick=$("shade").onclick=()=>openD(false);
 $("co").onclick=async()=>{if(!cart.length){$("conote").textContent="Dein Warenkorb ist leer.";return}const{sub,ship,tot}=calc();const t="Bestellung:\n"+cart.map(c=>`${c.q}× ${full(P.find(p=>p.id==c.id))} ${c.s} ml`).join("\n")+`\nZwischensumme ${eur(sub)} · Versand ${ship?eur(ship):"kostenlos"} · Gesamt ${eur(tot)}`;try{await navigator.clipboard.writeText(t);$("conote").textContent="Kopiert. Online-Kasse und Zahlung folgen im nächsten Schritt."}catch(e){$("conote").textContent=t}};
 /* Scoring (Quiz + Chat) */
-function score(p,pf){let s=0;pf.moods.forEach(m=>{if(p.mood.includes(m))s+=3});if(pf.time&&p.time==pf.time)s+=2;if(pf.season&&p.season.includes(pf.season))s+=2;if(pf.cat&&p.cat==pf.cat)s+=4;return s}
-function pick(pf,n){return P.map(p=>({p,s:score(p,pf)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,n||3).map(x=>x.p)}
+function quizScore(p,pf){let s=0;pf.moods.forEach(m=>{if(p.mood.includes(m))s+=3});if(pf.time&&p.time==pf.time)s+=2;if(pf.season&&p.season.includes(pf.season))s+=2;if(pf.cat&&p.cat==pf.cat)s+=4;return s}
+function pick(pf,n){return P.map(p=>({p,s:quizScore(p,pf)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,n||3).map(x=>x.p)}
 function goTo(id){location.hash="duefte";fc="alle";fm="alle";drawF();drawG();setTimeout(()=>{const c=$("p"+id);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.add("hit");setTimeout(()=>c.classList.remove("hit"),2200)}},80)}
 /* Quiz */
 const QZ=[["Wofür brauchst du den Duft?",[["Tag, Büro, Alltag",{time:"Tag"}],["Abend, Date, Ausgehen",{time:"Abend"}]]],["Welche Richtung magst du?",[["Frisch",{m:"frisch"}],["Fruchtig",{m:"fruchtig"}],["Süß",{m:"süß"}],["Würzig",{m:"würzig"}]]],["Was darf er kosten?",[["Günstig (Middle Eastern)",{cat:"me"}],["Designer",{cat:"de"}],["Niche",{cat:"ni"}],["Egal",{}]]]];
@@ -203,33 +356,107 @@ let qa={moods:[]},qi=0;
 function drawQ(){if(qi>=QZ.length){const r=pick(qa,3);$("quiz").innerHTML=`<div class="res"><h3 style="font-size:28px">Deine Treffer</h3>${r.length?r.map((p,i)=>`<div class="rc" style="animation-delay:${i*120}ms"><div><div class="brand">${p.brand}</div><b style="font-size:19px">${p.name}</b><br><span style="color:var(--soft);font-size:14px">${p.use}</span></div><button class="btn" style="min-height:40px" data-go="${p.id}">Ansehen</button></div>`).join(""):"<p>Dazu habe ich nichts gefunden.</p>"}<button class="btn o" id="rs" style="align-self:flex-start">Nochmal</button></div>`;return}
 const [q,o]=QZ[qi];$("quiz").innerHTML=`<div class="eyebrow">Frage ${qi+1} von ${QZ.length}</div><div class="q on"><h3 style="font-size:28px">${q}</h3><div class="qr">${o.map((x,i)=>`<button class="btn o" data-o="${i}">${x[0]}</button>`).join("")}</div></div>`}
 $("quiz").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id=="rs"){qa={moods:[]};qi=0;drawQ()}else if(b.dataset.go)goTo(+b.dataset.go);else if(b.dataset.o!=null){const v=QZ[qi][1][+b.dataset.o][1];if(v.m)qa.moods.push(v.m);if(v.time)qa.time=v.time;if(v.cat)qa.cat=v.cat;qi++;drawQ()}};
-/* Chat */
+/* Chat (regelbasiert, kein echtes KI-Modell) */
 const chat=$("chat"),log=$("log");
-function say(t,c,chipsL){const d=document.createElement("div");d.className="m "+c;d.textContent=t;log.appendChild(d);log.scrollTop=1e9;$("qc").innerHTML=(chipsL||[]).map(x=>`<button data-c="${x[1]}">${x[0]}</button>`).join("")}
-const START=[["Duft empfehlen","empf"],["Preise","preis"],["Versand","versand"],["Echtheit","echt"]];
-function parse(t){const pf={moods:[]};const has=r=>r.test(t);
-if(has(/frisch|leicht|kühl|sommer/))pf.moods.push("frisch");if(has(/fruchtig|apfel|obst/))pf.moods.push("fruchtig");if(has(/sü(ß|ss)|gourmand|vanille|karamell|kaffee/))pf.moods.push("süß");if(has(/würzig|zimt|gewürz|warm/))pf.moods.push("würzig");
-if(has(/abend|nacht|date|club|ausgehen|party/))pf.time="Abend";if(has(/\btag\b|büro|arbeit|schule|uni|alltag|sport/))pf.time="Tag";
-if(has(/winter|herbst|kalt/))pf.season="Winter";if(has(/sommer|heiß|frühling/))pf.season="Sommer";
-if(has(/niche/))pf.cat="ni";if(has(/designer/))pf.cat="de";if(has(/middle|orient|arab|günstig|billig/))pf.cat="me";return pf}
-function reply(q){const t=q.toLowerCase();
-const pm=P.find(p=>t.includes(p.name.toLowerCase().split(" ")[0])&&t.length>3&&p.name.toLowerCase().split(" ")[0].length>3);
-if(pm&&/note|riech|duft|wie|was|wofür|passt/.test(t))return[`${full(pm)} (${CATS[pm.cat]})\nKopf: ${pm.top}\nHerz: ${pm.heart}\nBasis: ${pm.base}\nPasst zu: ${pm.use}. Saison: ${pm.season}.`,[["Ansehen","go"+pm.id]]];
-if(/preis|kost|teuer|wie viel/.test(t))return[`Preise für 2 / 5 / 10 ml:\nMiddle Eastern: ${PRICES.me[2]} / ${PRICES.me[5]} / ${PRICES.me[10]} €\nDesigner: ${PRICES.de[2]} / ${PRICES.de[5]} / ${PRICES.de[10]} €\nNiche: ${PRICES.ni[2]} / ${PRICES.ni[5]} / ${PRICES.ni[10]} €\nVersand kostenlos ab ${FREE_FROM} €, sonst ${eur(SHIP)}.`];
-if(/versand|lieferung|dauer|dhl|hermes|porto/.test(t))return[`Versand kostenlos ab ${FREE_FROM} €, darunter ${eur(SHIP)}. Die Lieferzeit trage ich bald ein. Parfum wird als brennbar behandelt, daher nutzen wir einen passenden Versandweg.`];
-if(/zahl|paypal|überweis|bezahl|krypto|ltc/.test(t))return["Die Zahlungsarten werden gerade eingerichtet. Frag später nochmal oder schreib uns."];
-if(/echt|original|fake|dupe|authentisch/.test(t))return["Wir füllen aus Originalflakons ab. Die Abfüllung selbst ist unabhängig und nicht vom Hersteller. Auf jedem Fläschchen stehen Duftname und Charge."];
-if(/rückgabe|widerruf|umtausch|zurück|retoure/.test(t))return["Zu Rückgabe und Widerruf stehen die Regeln im FAQ und in den Pflichtseiten. Geöffnete Kosmetikartikel sind oft vom Widerruf ausgenommen."];
-if(/größe|ml|wie viel.*reicht|reicht/.test(t))return["Es gibt 2, 5 und 10 ml. 2 ml reichen für etwa 2–3 Tage Testen, 5 ml für ungefähr eine Woche, 10 ml für zwei Wochen und mehr."];
-if(/halt|lager|aufbewahr/.test(t))return["Kühl, dunkel und verschlossen aufbewahren, dann hält eine Abfüllung viele Monate."];
-if(/hallo|hi\b|hey|moin|servus/.test(t))return["Hey! Soll ich dir einen Duft empfehlen oder hast du eine Frage zur Bestellung?",START];
-const pf=parse(t);if(pf.moods.length||pf.time||pf.season||pf.cat){const r=pick(pf,3);if(r.length)return["Dazu passen:\n"+r.map(p=>`• ${full(p)} (${CATS[p.cat]})`).join("\n")+"\nTipp: Starte mit 2 ml zum Testen.",r.map(p=>[p.name.split(" ")[0],"go"+p.id])]}
-if(/empfehl|welch|beratung|hilf|such/.test(t))return["Was magst du lieber: frisch, fruchtig, süß oder würzig? Und eher für Tag oder Abend?",[["Frisch am Tag","frisch tag"],["Süß am Abend","süß abend"],["Würzig im Winter","würzig winter"]]];
-return["Das kann ich noch nicht beantworten. Schreib uns an "+SHOP.email+".",START]}
+const N=s=>s.toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9€\s]/g," ").replace(/\s+/g," ").trim();
+const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return m[b.length]};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const AL={1:["hawas","hawas ice"],2:["khamrah","qahwa","khamra","kamrah"],3:["opulent","opulent dubai"],4:["oajan","marly","pdm","parfums de marly"],5:["liquid brun","liquid","brun"],6:["aether","aeter","extrait"],7:["crimson","rayhaan crimson"],8:["coral","coral fantasy","valentino","born in roma","roma","fantasy"]};
+const BR=["rasasi","lattafa","french avenue","rayhaan","valentino","parfums de marly"];
+const BLOB={};P.forEach(p=>BLOB[p.id]=N([p.top,p.heart,p.base].join(" ")));
+const STOP=new Set("parfum duft dufte gerne haben welche welcher welches passt suche gibt etwas bitte meinen nicht hallo danke mochte wurde mehr sollte kannst kostet preis preise fragen frage woher damit dafur sodass viele wenig alles aber doch eher lieber meist immer wirklich eigentlich einfach vielleicht ungefahr ablauf besser unterschied abend abends tagsuber euro".split(" "));
+const ctx={prod:null,list:[],shown:[],pf:{m:[],notes:[]}};
+const catTxt=p=>CATS[p.cat];
+const R=(a,c,ex)=>({a,c,ex});
+const has=(t,r)=>r.test(t);
+function findProds(t){const tk=t.split(" ");return P.filter(p=>AL[p.id].some(a=>a.includes(" ")?t.includes(a):tk.some(w=>w==a||(a.length>=5&&Math.abs(w.length-a.length)<=2&&lev(w,a)<=(a.length>=8?2:1)))))}
+function who(t){let n=findProds(t);if(!n.length){const o=t.match(/\b(erste|zweite|dritte)\w*/);if(o&&ctx.list.length){const p=ctx.list[{erste:0,zweite:1,dritte:2}[o[1]]];if(p)n=[p]}}if(n.length==1)ctx.prod=n[0];return n}
+function parsePf(t){const pf={m:[],notes:[]};
+if(has(t,/frisch|leicht|kuhl|erfrisch|sauber|aquatisch|\bice\b|\beis\b/))pf.m.push("frisch");
+if(has(t,/fruchtig|\bobst|apfel|fruchte|zitrus|citrus|zitrone|mango|pflaume/))pf.m.push("fruchtig");
+if(has(t,/\bsuss|sues|gourmand|vanille|karamell|kaffee|dessert|lecker|schokolade|praline|honig|\bsweet/))pf.m.push("süß");
+if(has(t,/wurzig|zimt|gewurz|spicy|kardamom|cardamom|pfeffer/))pf.m.push("würzig");
+if(has(t,/abend|nacht|\bdate\b|club|ausgehen|party|dinner|restaurant|romantisch|disco|feiern/))pf.time="Abend";
+if(has(t,/\btag\b|tagsuber|buro|arbeit|schule|\buni\b|alltag|sport|gym|freizeit|morgens|vormittag/))pf.time="Tag";
+if(has(t,/winter|herbst|kalt|schnee|weihnacht/))pf.sw="w";
+if(has(t,/sommer|fruhling|heiss|hitze|urlaub|strand|warme tage|warmes wetter/))pf.sw="s";
+if(has(t,/niche/))pf.cat="ni";if(has(t,/designer/))pf.cat="de";
+if(has(t,/middle|orient|arab|gunstig|billig|preiswert|cheap|wenig geld|kleines budget/))pf.cat="me";
+const b=t.match(/(\d{1,3})\s*(€|euro|eur)\b/)||t.match(/\bunter\s+(\d{1,3})\b/);if(b)pf.budget=+b[1];
+const s=t.match(/\b(2|5|10)\s*ml\b/);if(s)pf.size=+s[1];
+t.split(" ").forEach(w=>{if((w.length>=5||w=="zimt")&&!STOP.has(w)&&P.some(p=>BLOB[p.id].includes(w)))pf.notes.push(w)});
+return pf}
+const pfEmpty=pf=>!pf.m.length&&!pf.time&&!pf.sw&&!pf.cat&&!pf.budget&&!pf.notes.length;
+function merge(a,b){return{m:[...new Set([...a.m,...b.m])],notes:[...new Set([...a.notes,...b.notes])],time:b.time||a.time,sw:b.sw||a.sw,cat:b.cat||a.cat,budget:b.budget||a.budget,size:b.size||a.size}}
+function score(p,pf){const sz=pf.size||5;if(pf.budget&&pr(p,sz)>pf.budget)return -1;let s=0;pf.m.forEach(m=>{if(p.mood.includes(m))s+=3});if(pf.time&&p.time==pf.time)s+=2;if(pf.sw&&(pf.sw=="w"?/Herbst|Winter/:/Sommer|Frühling/).test(p.season))s+=2;if(pf.cat&&p.cat==pf.cat)s+=4;pf.notes.forEach(n=>{if(BLOB[p.id].includes(n))s+=3});return s}
+function why(p,pf){const a=[];const m=pf.m.filter(x=>p.mood.includes(x));if(m.length)a.push(m.join(" und "));if(pf.notes.length){const n=pf.notes.filter(x=>BLOB[p.id].includes(x));if(n.length)a.push("mit "+n.map(x=>x[0].toUpperCase()+x.slice(1)).join(", "))}if(pf.time&&p.time==pf.time)a.push(pf.time=="Tag"?"gut für den Tag":"gut für den Abend");if(pf.sw&&(pf.sw=="w"?/Herbst|Winter/:/Sommer|Frühling/).test(p.season))a.push(p.season.replace(" · ","/"));return a.length?a.join(", "):p.use}
+function reco(pf,t){const sz=pf.size||5;const c=P.map(p=>({p,s:score(p,pf)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||pr(a.p,sz)-pr(b.p,sz)).map(x=>x.p);
+if(!c.length)return R("Dazu finde ich nichts Passendes"+(pf.budget?" in diesem Budget. Mit 2 ml startest du schon ab "+eur(Math.min(...P.map(p=>pr(p,2))))+".":". Probier es mit einer anderen Richtung."),[["Alle Düfte","alle düfte"],["Frisch","frisch"],["Süß","süß"],["Würzig","würzig"]]);
+const fresh=c.filter(p=>!ctx.shown.includes(p.id));const L=(fresh.length?fresh:c).slice(0,3);if(!fresh.length)ctx.shown=[];L.forEach(p=>ctx.shown.push(p.id));ctx.list=L;if(L.length==1)ctx.prod=L[0];
+return R(rnd(["Dazu würde ich dir diese empfehlen:","Das passt am besten:","Hier meine Vorschläge:"])+"\n"+L.map(p=>`• ${full(p)} (${catTxt(p)}): ${why(p,pf)} · ${sz} ml ${eur(pr(p,sz))}`).join("\n")+(c.length>L.length&&fresh.length?"\nWenn dir keiner gefällt, sag „noch eine Idee“.":""),[...L.map(p=>[p.name.split(" ")[0],"go"+p.id]),["Noch eine Idee","noch eine idee"]])}
+function card(p){ctx.prod=p;return R(`${full(p)} (${catTxt(p)})\nRichtung: ${p.mood.join(", ")}\nKopf: ${p.top}\nHerz: ${p.heart}\nBasis: ${p.base}\nPasst zu: ${p.use}. Saison: ${p.season}.\nPreise: 2 ml ${eur(pr(p,2))} · 5 ml ${eur(pr(p,5))} · 10 ml ${eur(pr(p,10))}`,[["Ansehen","go"+p.id],["In den Korb","kauf "+p.name],["Vergleichen","vergleich "+p.name]])}
+const SHIPTXT=()=>`Der Versand kostet ${eur(SHIP)}, ab ${eur(FREE_FROM)} Bestellwert ist er kostenlos. Wir versenden aktuell nach ${SHOP.region}. Lieferzeit: ${SHOP.delivery}. Parfum wird als brennbar behandelt, daher nutzen wir einen passenden Versandweg.`;
+const START=[["Duft empfehlen","empfiehl mir einen duft"],["Preise","was kosten die düfte"],["Versand","versand"],["Alle Düfte","alle düfte"]];
+const IN=[
+[/^(hallo|hi|hey|moin|servus|guten (tag|morgen|abend)|yo|jo|hola)\b/,(t)=>R(rnd(["Hey! Wobei kann ich helfen?","Hallo! Suchst du einen Duft oder hast du eine Frage zur Bestellung?"]),START,1)],
+[/\b(danke|dankeschon|thx|thanks|merci|super|top|perfekt|cool|nice|gut)\b/,(t)=>t.split(" ").length<=4?R(rnd(["Gern! Sag Bescheid, wenn du noch etwas wissen willst.","Immer gern! Noch Fragen?"]),START,1):null],
+[/\b(tschuss|tschau|ciao|bye|bis dann|auf wiedersehen|bis bald)\b/,()=>R("Bis bald! Schau gern wieder vorbei.",[],1)],
+[/^(ok|okay|alles klar|verstanden|ah|achso|jo ok)\b/,()=>R("Alles klar. Brauchst du noch etwas?",START,1)],
+[/^(haha|lol|hehe|xd|hihi)/,()=>R("Haha. Kann ich dir noch bei einem Duft helfen?",START,1)],
+[/bist du|seid ihr|wer bist|wie heisst du|mit wem schreib/,(t)=>has(t,/\bki\b|bot|mensch|echt|roboter|\bai\b|wer bist|wem/)?R("Ich bin der automatische Assistent von "+SHOP.name+". Ich antworte nach festen Regeln und bin keine echte KI. Bei persönlichen Fragen schreib dem Owner: "+SHOP.email+".",START,1):null],
+[/wie gehts|wie geht es|geht es dir|alles gut bei dir/,()=>R("Danke, gut! Wie kann ich dir helfen?",START,1)],
+[/dumm|scheiss|schlecht|nutzlos|doof|useless|hilft nicht/,()=>R("Tut mir leid, dass es nicht klappt. Schreib dem Owner direkt: "+SHOP.email+", dann kümmert sich ein Mensch darum.",START,1)],
+[/neu anfangen|von vorn|egal|zurucksetzen|alles vergessen/,()=>{ctx.pf={m:[],notes:[]};ctx.shown=[];return R("Okay, wir fangen neu an. Was suchst du?",START,1)}],
+[/kaufen|bestellen|in den korb|reinlegen|hinzufug|nehme|nehm |ich will|ich mochte|haben will|kauf /,(t,n)=>{const p=n.length==1?n[0]:null;if(!p)return has(t,/bestellen|kaufen|in den korb|checkout/)?R("So bestellst du: Größe wählen, auf „In den Korb“ klicken und im Warenkorb weitermachen. Der Bestell-Chat und die Zahlung folgen bald. Sag mir einfach den Duft, dann lege ich ihn dir in den Warenkorb.",START,1):null;const sz=+(t.match(/\b(2|5|10)\s*ml\b/)||[])[1]||sel[p.id];const q=+((t.match(/\b(\d{1,2})\s*(x|mal|stuck)\b/)||[])[1])||1;for(let i=0;i<q;i++)add(p.id,sz);return R(`Erledigt: ${q>1?q+"× ":""}${full(p)} ${sz} ml liegt im Warenkorb (${eur(pr(p,sz)*q)}).`,[["Warenkorb öffnen","cart"],["Weiter stöbern","alle düfte"]],1)}],
+[/wie bestell|wie kauf|bestellvorgang|wie geht.*(bestell|kauf)/,()=>R("So bestellst du: Größe wählen, auf „In den Korb“ klicken und im Warenkorb weitermachen. Der Bestell-Chat mit dem Owner und die Zahlung folgen bald.",START,1)],
+[/wo bleibt|wo ist (mein|meine)|meine bestellung|bestellstatus|nicht angekommen|noch nicht da/,()=>R("Zu deiner Bestellung melde dich bitte mit deiner Bestellung beim Owner: "+SHOP.email+". Eine Bestellverfolgung auf der Seite folgt bald.",START,1)],
+[/warenkorb|zur kasse|\bkasse\b|checkout|bestelluebersicht|bestellubersicht/,(t)=>{if(!cart.length)return R("Dein Warenkorb ist leer. Such dir einen Duft aus!",START);const{sub,ship,tot}=calc();return R("Im Warenkorb:\n"+cart.map(c=>`• ${c.q}× ${full(P.find(p=>p.id==c.id))} ${c.s} ml`).join("\n")+`\nZwischensumme ${eur(sub)}, Versand ${ship?eur(ship):"kostenlos"}, gesamt ${eur(tot)}.`,[["Warenkorb öffnen","cart"]],1)}],
+[/wie viel noch|bis gratis|bis kostenlos|versandkostenfrei|noch bis zum/,()=>{const{sub}=calc();return R(sub>=FREE_FROM?"Dein Versand ist schon kostenlos.":`Dir fehlen noch ${eur(FREE_FROM-sub)} bis zum kostenlosen Versand.`,[["Warenkorb öffnen","cart"],["Günstige Düfte","günstigste düfte"]],1)}],
+[/vergleich|unterschied|besser|\boder\b|\bvs\b|zwischen|statt/,(t,n)=>{if(n.length<2||has(t,/edp|edt|niche|designer|middle/))return null;const [a,b]=n;const f=p=>`${full(p)} (${catTxt(p)}): ${p.mood.join("/")}, ${p.time.toLowerCase()}s, ${p.season}, ab ${eur(pr(p,2))}`;const same=a.mood.filter(x=>b.mood.includes(x));const eqT=a.time==b.time&&a.season==b.season;const ch=pr(a,5)<=pr(b,5)?a:b,ex=ch==a?b:a;return R(f(a)+"\n"+f(b)+"\nKopfnoten: "+a.name.split(" ")[0]+": "+a.top+" | "+b.name.split(" ")[0]+": "+b.top+"\n"+(same.length?`Beide gehen in Richtung ${same.join(" und ")}. `:"Sie gehen in verschiedene Richtungen. ")+(eqT?`Beide passen zu ${a.time=="Tag"?"Tag":"Abend"} und ${a.season}.`:`Für ${a.time.toLowerCase()} und ${a.season} nimm ${a.name}, für ${b.time.toLowerCase()} und ${b.season} nimm ${b.name}.`)+(pr(a,5)!=pr(b,5)?` ${ch.name} ist bei 5 ml günstiger (${eur(pr(ch,5))} statt ${eur(pr(ex,5))}).`:""),[["Ansehen "+a.name.split(" ")[0],"go"+a.id],["Ansehen "+b.name.split(" ")[0],"go"+b.id]],1)}],
+[/gunstigste|billigste|am billigsten|am gunstigsten|teuerste|am teuersten/,(t)=>{const up=has(t,/teuer/);const s=[...P].sort((a,b)=>up?pr(b,5)-pr(a,5):pr(a,5)-pr(b,5)).slice(0,3);ctx.list=s;return R((up?"Am teuersten (5 ml):":"Am günstigsten (5 ml):")+"\n"+s.map(p=>`• ${full(p)}: ${eur(pr(p,5))}`).join("\n"),s.map(p=>[p.name.split(" ")[0],"go"+p.id]),1)}],
+[/preis|kost|teuer|wie viel|wieviel|was zahl/,(t,n)=>{if(has(t,/versand|porto|lieferung|gratis|kostenlos|bis zum/))return null;const p=n[0]||((t.split(" ").length<=9&&ctx.prod)?ctx.prod:null);if(p){const sz=+(t.match(/\b(2|5|10)\s*ml\b/)||[])[1];const q=+((t.match(/\b(\d{1,2})\s*(x|mal|stuck)\b/)||[])[1])||1;if(sz){const tot=pr(p,sz)*q;return R(`${q>1?q+"× ":""}${full(p)} ${sz} ml: ${eur(tot)}. ${tot>=FREE_FROM?"Der Versand ist kostenlos.":"Dazu kommt "+eur(SHIP)+" Versand (kostenlos ab "+eur(FREE_FROM)+")."}`,[["In den Korb","kauf "+q+"x "+sz+" ml "+p.name]])}return R(`${full(p)}: 2 ml ${eur(pr(p,2))} · 5 ml ${eur(pr(p,5))} · 10 ml ${eur(pr(p,10))}.`,[["In den Korb","kauf "+p.name],["Noten","noten von "+p.name]])}
+return R(`Preise für 2 / 5 / 10 ml:\nMiddle Eastern: ${PRICES.me[2]} / ${PRICES.me[5]} / ${PRICES.me[10]} €\nDesigner: ${PRICES.de[2]} / ${PRICES.de[5]} / ${PRICES.de[10]} €\nNiche: ${PRICES.ni[2]} / ${PRICES.ni[5]} / ${PRICES.ni[10]} €\nVersand kostenlos ab ${FREE_FROM} €, sonst ${eur(SHIP)}.`,[["Günstigste Düfte","günstigste düfte"],["Duft empfehlen","empfiehl mir einen duft"]])}],
+[/ausland|osterreich|schweiz|international|\beu\b|europa|usa|turkei|frankreich|spanien|italien|niederlande|polen|nach (england|uk)/,()=>R(`Aktuell versenden wir nur nach ${SHOP.region}. Innerhalb von ${SHOP.region} kostet der Versand ${eur(SHIP)}, ab ${eur(FREE_FROM)} ist er kostenlos.`,[["Versandkosten","versand"]],1)],
+[/versand|liefer|dhl|hermes|porto|paket|kommt an|wann kommt|ankunft|tracking|sendungsverfolgung|dauert/,()=>R(SHIPTXT())],
+[/zahl|paypal|uberweis|vorkasse|krypto|ltc|bitcoin|klarna|rechnung|bezahl/,()=>R("Die Zahlungsarten werden gerade eingerichtet. Frag später nochmal oder schreib an "+SHOP.email+".")],
+[/echt|original|fake|dupe|authentisch|nachgemacht|kopie|klon|clone|gefalscht/,()=>R("Wir füllen die Düfte aus Originalflakons ab, so wie sie vom jeweiligen Hersteller verkauft werden. Die Abfüllung selbst ist unabhängig und nicht vom Hersteller. Auf jedem Fläschchen stehen Duftname und Charge.")],
+[/rucksend|ruckgabe|widerruf|umtausch|retoure|erstatt|geld zuruck|kaputt|beschadigt|defekt|ausgelaufen|zerbrochen/,()=>R("Zu Rückgabe und Widerruf stehen die Regeln im FAQ und in den Pflichtseiten. Wenn etwas beschädigt ankommt, schreib uns mit einem Foto: "+SHOP.email+".")],
+[/spruh|wie oft|reicht|ergiebig|wie lange reichen|anwendungen/,(t)=>has(t,/halt|haelt|stark/)?null:R("Als Faustregel ergibt 1 ml etwa 10 Sprühstöße, je nach Zerstäuber. Bei 3–4 Sprühstößen pro Anwendung reichen 2 ml für ca. 5, 5 ml für ca. 14 und 10 ml für ca. 28 Anwendungen.",[["Größen & Preise","was kosten die düfte"]])],
+[/haltbar|lager|aufbewahr|ablauf|mindesthalt|kuhlschrank|sonne|licht/,()=>R("Kühl, dunkel und verschlossen lagern, zum Beispiel in der Schublade. Nicht im Bad und nicht in der Sonne. Dann hält sich ein Duft viele Monate.")],
+[/wie lange halt|haltbarkeit auf|langanhaltend|projektion|sillage|duftwolke|riecht man|performance|intensiv|stark|schwach/,()=>R("Wie lange ein Duft hält und wie weit man ihn riecht, hängt von deiner Haut, dem Wetter und der Menge ab. Eigene Messwerte habe ich dazu nicht. Tipps: auf gecremte Haut sprühen, an warme Stellen wie Hals und Handgelenk, und nicht reiben.",[["Testtipps","wie teste ich einen duft"]])],
+[/edp|edt|eau de|konzentration|parfum oder/,()=>R("EDT hat meist weniger Duftöl und hält kürzer, EDP ist intensiver, Extrait hat die höchste Konzentration. Eine feste Regel gibt es aber nicht, es hängt vom Duft ab.")],
+[/abfullung|decant|sample|probe|wie funktioniert|ablauf|was ist das|was macht ihr|wer seid ihr/,()=>R("Eine Abfüllung (Decant) ist eine kleine Menge Parfum aus einem Originalflakon in einem Fläschchen mit Zerstäuber. So testest du einen Duft für wenige Euro, bevor du ein ganzes Flakon kaufst. Wir sind unabhängig von den Herstellern.",[["Größen & Preise","was kosten die düfte"],["Duft empfehlen","empfiehl mir einen duft"]])],
+[/testen|ausprobieren|tipps|auftragen|anwenden|benutz|pulsstelle|wohin spruhen/,()=>R("Sprüh den Duft auf die Haut (Handgelenk, Armbeuge), reib nicht und warte 20–30 Minuten, bis sich Herz- und Basisnoten zeigen. Trag ihn am besten einen ganzen Tag, denn auf der Haut riecht jeder Duft etwas anders.")],
+[/kopfnote|herznote|basisnote|duftpyramide|was sind noten|was bedeutet.*note/,()=>R("Kopfnoten riechst du zuerst (etwa die ersten 15 Minuten), Herznoten bilden den Charakter und halten ein paar Stunden, Basisnoten bleiben am längsten.")],
+[/(was ist|was sind|was bedeutet|erklar|unterschied).*(niche|designer|middle|orient)|kategorie/,()=>R("Middle Eastern: Düfte aus der arabischen Parfumwelt, oft süß, würzig und preiswert. Designer: Düfte großer Modemarken. Niche: kleinere Häuser mit besonderen Kompositionen, meist teurer. Bei uns kostet 5 ml: Middle Eastern "+eur(PRICES.me[5])+", Designer "+eur(PRICES.de[5])+", Niche "+eur(PRICES.ni[5])+".",[["Nur Niche","niche"],["Nur Designer","designer"],["Nur Middle Eastern","middle eastern"]])],
+[/alle duft|sortiment|was habt ihr|was gibt es|welche duft|katalog|auswahl|was hast du|liste/,(t)=>{const b=BR.find(x=>t.includes(x));if(b){const L=P.filter(p=>N(p.brand)==b);ctx.list=L;return R(`Von ${L[0].brand} habe ich:\n`+L.map(p=>`• ${p.name} (ab ${eur(pr(p,2))})`).join("\n"),L.map(p=>[p.name.split(" ")[0],"go"+p.id]))}return R(Object.entries(CATS).map(([k,l])=>l+":\n"+P.filter(p=>p.cat==k).map(p=>`• ${full(p)} (ab ${eur(pr(p,2))})`).join("\n")).join("\n"),[["Duft empfehlen","empfiehl mir einen duft"],["Preise","was kosten die düfte"]])}],
+[/rabatt|gutschein|\bcode\b|aktion|\bsale\b|sparen|angebot/,()=>R(`Aktuell gibt es keinen Rabattcode. Am meisten sparst du ab ${eur(FREE_FROM)} Bestellwert, denn dann ist der Versand kostenlos.`)],
+[/geschenk|schenken|geburtstag|weihnacht|mama|papa|bruder|schwester|freund/,(t)=>R("Als Geschenk eignen sich 2–3 Düfte in 2 ml, so kann die Person selbst entscheiden. Welche Richtung mag sie: frisch, süß oder würzig?",[["Frisch","geschenk frisch"],["Süß","geschenk süß"],["Würzig","geschenk würzig"]])],
+[/anfanger|kenne mich nicht aus|keine ahnung|weiss nicht|unsicher|erstes mal|noch nie|wo anfangen|womit anfangen|uberfordert/,()=>R("Kein Problem. Fang mit zwei Düften in 2 ml aus verschiedenen Richtungen an, zum Beispiel einer frischen und einer süßen. So merkst du schnell, was dir liegt. Was gefällt dir eher?",[["Frisch","frisch"],["Süß","süß"],["Würzig","würzig"],["Duft-Finder","finder"]])],
+[/kontakt|mail|e-mail|support|ansprech|owner|inhaber|echte person|telefon|nummer|whatsapp|discord|hilfe von/,()=>R("Schreib an "+SHOP.email+". Auf der Seite kommt bald ein Chat direkt mit dem Owner dazu.")],
+[/konto|account|anmeld|registr|login|passwort/,()=>R("Konten und der Bestell-Chat mit dem Owner folgen bald.")]
+];
+const NOTE_RE=/note|inhalt|bestandteil|zutat|riech|beschreib|pyramid|kopf|herz|basis|wie ist|wie schmeckt|was ist drin|duftet/;
+const USE_RE=/passt|wann|wofur|anlass|saison|tragen|jahreszeit|tag oder abend|wo trag|geeignet/;
+function reply(q){const t=N(q);const n=who(t);const out=[];
+for(const[re,h]of IN){if(re.test(t)){const r=h(t,n);if(r){out.push(r);if(r.ex||out.length>=2)break}}}
+if(!out.length||(out.length==1&&!out[0].ex&&false)){}
+if(!out.length){
+ if(n.length==1){const p=n[0];if(NOTE_RE.test(t))out.push(card(p));else if(USE_RE.test(t))out.push(R(`${full(p)} passt zu: ${p.use}. Saison: ${p.season}. Eher ${p.time=="Tag"?"für den Tag":"für den Abend"}.`,[["Preise","preis von "+p.name],["Ansehen","go"+p.id]]));else out.push(card(p))}
+ else if(n.length>1){ctx.list=n.slice(0,3);out.push(R("Zu welchem möchtest du etwas wissen?\n"+n.slice(0,4).map(p=>"• "+full(p)).join("\n"),n.slice(0,4).map(p=>[p.name.split(" ")[0],"noten von "+p.name])))}
+ else{const b=BR.find(x=>t.includes(x));if(b){const L=P.filter(p=>N(p.brand)==b);ctx.list=L;out.push(R(`Von ${L[0].brand} habe ich:\n`+L.map(p=>`• ${p.name} (ab ${eur(pr(p,2))})`).join("\n"),L.map(p=>[p.name.split(" ")[0],"go"+p.id])))}}
+}
+if(!out.length){const pf=parsePf(t);const more=has(t,/noch (eine|einen|ein|was)|weitere|andere|was noch|sonst noch|mehr vorschlage/);const ask=has(t,/empfehl|vorschlag|welch|such|brauch|hast du was|gibt es was|was passt|was soll|beratung|hilf|idee|tipp|etwas|was fur|was mit|passt/);
+ if(!pfEmpty(pf)||more||ask){ctx.pf=pfEmpty(pf)&&!ask&&!more?ctx.pf:merge(ctx.pf,pf);if(pfEmpty(ctx.pf))out.push(R("Gern! Was magst du lieber: frisch, süß oder würzig? Und eher für Tag oder Abend? Du kannst auch ein Budget nennen, zum Beispiel „unter 10 €“.",[["Frisch am Tag","frisch tag"],["Süß am Abend","süß abend"],["Würzig im Winter","würzig winter"],["Günstig","günstigste düfte"]]));else out.push(reco(ctx.pf,t))}}
+if(!out.length)out.push(R(rnd(["Das kann ich leider nicht sicher beantworten.","Dazu habe ich keine Antwort."])+" Frag mich nach Düften, Preisen, Versand oder Noten, oder schreib dem Owner: "+SHOP.email+".",START));
+const a=out.map(x=>x.a).join("\n\n"),c=(out.find(x=>x.c&&x.c.length)||{}).c||[];return[a,c]}
+let lastChips=[];
+function say(t,c,chipsL){const d=document.createElement("div");d.className="m "+c;d.textContent=t;log.appendChild(d);log.scrollTop=1e9;lastChips=chipsL||[];$("qc").innerHTML=lastChips.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join("")}
 function ask(q){say(q,"u");const ty=document.createElement("div");ty.className="m b t";ty.innerHTML="<i></i><i></i><i></i>";log.appendChild(ty);log.scrollTop=1e9;
-setTimeout(()=>{ty.remove();const[a,c]=reply(q);say(a,"b",c)},650)}
-function openChat(q){chat.classList.add("open");if(!log.children.length)say("Hallo! Ich helfe bei Fragen zu Düften, Preisen und Versand.","b",START);if(q)ask(q)}
-$("qc").onclick=e=>{const k=e.target.dataset.c;if(!k)return;if(k.startsWith("go")){goTo(+k.slice(2));chat.classList.remove("open")}else{const m={empf:"Duft empfehlen",preis:"Preise",versand:"Versand",echt:"Echtheit"};ask(m[k]||k)}};
+let a,c;try{[a,c]=reply(q)}catch(e){console.error(e);a="Da ist etwas schiefgelaufen. Schreib uns bitte an "+SHOP.email+".";c=START}
+setTimeout(()=>{ty.remove();say(a,"b",c)},450+Math.min(1100,a.length*7))}
+function openChat(q){chat.classList.add("open");if(!log.children.length)say("Hallo! Ich bin der Assistent von "+SHOP.name+". Ich helfe bei Düften, Preisen und Versand. Du kannst mich auch frei fragen, zum Beispiel „was Süßes für den Winter unter 10 €“.","b",START);if(q)ask(q)}
+$("qc").onclick=e=>{const b=e.target.closest("button");if(!b)return;const x=lastChips[+b.dataset.i];if(!x)return;const k=x[1];if(k=="cart"){openD(true)}else if(k=="finder"){chat.classList.remove("open");location.hash="finder"}else if(/^go\d+$/.test(k)){goTo(+k.slice(2));chat.classList.remove("open")}else ask(k)};
 $("cf").onsubmit=e=>{e.preventDefault();const v=$("ci").value.trim();if(v){ask(v);$("ci").value=""}};
 $("cbtn").onclick=()=>chat.classList.contains("open")?chat.classList.remove("open"):openChat();$("hq").onclick=()=>openChat("Duft empfehlen");
 /* Effekte */
