@@ -355,7 +355,9 @@ if(!out.length){const pf=parsePf(t);const more=has(t,/noch (eine|einen|ein|was)|
 if(!out.length)out.push(R(rnd(["Das kann ich leider nicht sicher beantworten.","Dazu habe ich keine Antwort."])+" Frag mich nach Düften, Preisen, Versand oder Noten, oder schreib dem Owner: "+SHOP.email+".",START));
 const a=out.map(x=>x.a).join("\n\n"),c=(out.find(x=>x.c&&x.c.length)||{}).c||[];return[a,c]}
 let lastChips=[];
-function say(t,c,chipsL){const d=document.createElement("div");d.className="m "+c;d.textContent=t;log.appendChild(d);log.scrollTop=1e9;lastChips=chipsL||[];$("qc").innerHTML=lastChips.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join("")}
+function say(t,c,chipsL){const d=document.createElement("div");d.className="m "+c;d.textContent=c==="b"&&t.length>120?t.replace(/([.!?]) (?=[A-ZÄÖÜ])/,"$1
+
+"):t;log.appendChild(d);log.scrollTop=1e9;lastChips=chipsL||[];$("qc").innerHTML=lastChips.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join("")}
 function ask(q){say(q,"u");const ty=document.createElement("div");ty.className="m b t";ty.innerHTML="<i></i><i></i><i></i>";log.appendChild(ty);log.scrollTop=1e9;
 let a,c;try{[a,c]=reply(q)}catch(e){console.error(e);a="Da ist etwas schiefgelaufen. Schreib uns bitte an "+SHOP.email+".";c=START}
 setTimeout(()=>{ty.remove();say(a,"b",c)},450+Math.min(1100,a.length*7))}
