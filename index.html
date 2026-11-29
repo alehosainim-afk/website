@@ -422,14 +422,14 @@ function frame(){
 frame();
 })();
 </script>
-<script>setTimeout(function(){var e=document.querySelectorAll(".rv");for(var i=0;i<e.length;i++)e[i].className+=" in"},1800)</script><div id="cm" role="dialog" aria-label="Chat"><div class="bx"><button class="x" id="cx" aria-label="Schließen">×</button>
+<script>setTimeout(function(){var e=document.querySelectorAll(".rv");for(var i=0;i<e.length;i++)e[i].className+=" in"},1800)</script><div id="cm" role="dialog" aria-label="Chat"><div class="bx"><button class="x" id="kcx" aria-label="Schließen">×</button>
 <button class="bk" id="cbk" type="button">← Alle Chats</button><h3 id="ct">Chat</h3><p class="sub" id="csub"></p>
 <div id="cl"></div><div id="cerr"></div>
-<form id="cs"><textarea id="ci" rows="1" maxlength="1000" placeholder="Nachricht schreiben..."></textarea><button class="btn" id="cgo">Senden</button></form></div></div>
+<form id="cs"><textarea id="kci" rows="1" maxlength="1000" placeholder="Nachricht schreiben..."></textarea><button class="btn" id="cgo">Senden</button></form></div></div>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},cu=null,view="",uid="",last=0,seen={},tm=0,ub=0;
-function api(m,u,b){return fetch(u,{method:m,headers:{"Content-Type":"application/json"},credentials:"same-origin",body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
+function api(m,u,b){return fetch(u,{method:m,headers:{"Content-Type":"application/json"},credentials:"same-origin",body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){j._s=r.status;return j},function(){return{error:r.status==404?"Der Chat ist auf dem Server noch nicht aktiv (Fehler 404).":"Der Server hat unerwartet geantwortet (Fehler "+r.status+")."}})})}
 function fmt(t){var d=new Date(t),n=new Date(),h=d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});return d.toDateString()==n.toDateString()?h:d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})+" "+h}
 function err(t){$("cerr").textContent=t||""}
 function bottom(){var l=$("cl");l.scrollTop=l.scrollHeight}
@@ -453,12 +453,12 @@ function list(){view="list";uid="";err("");$("cbk").style.display="none";$("ct")
 function openChat(){if(!cu)return;$("am").className="";$("cm").classList.add("open");if(cu.owner)list();else thread()}
 function closeChat(){$("cm").classList.remove("open");clearTimeout(tm)}
 function count(){if(!cu)return;api("GET","/chat/unread").then(function(j){var n=j.unread||0;$("acc").setAttribute("data-n",String(n));ub=n}).catch(function(){})}
-$("ach").onclick=openChat;$("cx").onclick=closeChat;$("cm").onclick=function(e){if(e.target==$("cm"))closeChat()};$("cbk").onclick=list;
+$("ach").onclick=openChat;$("kcx").onclick=closeChat;$("cm").onclick=function(e){if(e.target==$("cm"))closeChat()};$("cbk").onclick=list;
 document.addEventListener("keydown",function(e){if(e.key=="Escape")closeChat()});
-$("cs").onsubmit=function(e){e.preventDefault();var t=$("ci").value.trim();if(!t)return;err("");$("cgo").disabled=true;
- (cu.owner?api("POST","/chat/admin/send",{uid:uid,text:t}):api("POST","/chat/send",{text:t})).then(function(j){if(j.error)return err(j.error);$("ci").value="";$("ci").style.height="";addMsgs([j.message]);bottom()}).catch(function(){err("Keine Verbindung. Versuch es noch mal.")}).then(function(){$("cgo").disabled=false})};
-$("ci").addEventListener("keydown",function(e){if(e.key=="Enter"&&!e.shiftKey&&!matchMedia("(pointer:coarse)").matches){e.preventDefault();$("cs").requestSubmit()}});
-$("ci").addEventListener("input",function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,120)+"px"});
+$("cs").onsubmit=function(e){e.preventDefault();var t=$("kci").value.trim();if(!t)return;err("");$("cgo").disabled=true;
+ (cu.owner?api("POST","/chat/admin/send",{uid:uid,text:t}):api("POST","/chat/send",{text:t})).then(function(j){if(j.error)return err(j.error);$("kci").value="";$("kci").style.height="";addMsgs([j.message]);bottom()}).catch(function(){err("Keine Verbindung. Versuch es noch mal.")}).then(function(){$("cgo").disabled=false})};
+$("kci").addEventListener("keydown",function(e){if(e.key=="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("cs").requestSubmit()}});
+$("kci").addEventListener("input",function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,120)+"px"});
 document.addEventListener("cu",function(){cu=window.CU||null;$("ach").textContent=cu&&cu.owner?"Besitzer-Ansicht (Chats)":"Mit dem Besitzer schreiben";if(cu)count();else{$("acc").removeAttribute("data-n");closeChat()}});
 setInterval(function(){if(cu&&!$("cm").classList.contains("open"))count()},45000);
 })();
