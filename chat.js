@@ -16,7 +16,7 @@ module.exports = function (app, getDb) {
     a.push(now); sent.set(id, a); return a.length > 20;
   };
   const clean = t => String(t || '').replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, MAX);
-  const pubMsg = m => ({ id: String(m._id), from: m.from, text: m.text, ts: m.ts });
+  const pubMsg = m => ({ id: String(m._id), from: m.from, text: m.text, ts: m.ts, type: m.type || 'text', orderId: m.orderId || null });
 
   // ---- Benachrichtigungen: hier später Discord ergänzen ----
   // event: { type:'buyer_msg'|'owner_msg', convId, name, email, text }
